@@ -75,5 +75,27 @@ func LoadConfig(env string) {
 		log.Printf("Failed to unmarshal %s config: %v", env, err)
 	}
 
+	// Override with environment variables (highest priority)
+	envViper.AutomaticEnv()
+	if v := envViper.GetString("jwt.secret"); v != "" {
+		AppConfig.JWT.Secret = v
+	}
+	if v := envViper.GetString("database.user"); v != "" {
+		AppConfig.Database.User = v
+	}
+	if v := envViper.GetString("database.password"); v != "" {
+		AppConfig.Database.Password = v
+	}
+
+	// Validate that secrets are set for non-development environments
+	if env != "development" {
+		if AppConfig.JWT.Secret == "" {
+			log.Fatal("JWT_SECRET environment variable must be set in non-development environments")
+		}
+		if AppConfig.Database.Password == "" {
+			log.Fatal("DB_PASSWORD environment variable must be set in non-development environments")
+		}
+	}
+
 	log.Printf("Configuration loaded successfully for environment: %s", env)
 }

@@ -11,5 +11,5 @@ database:
   dbname: "gin_boilerplate"
 
 jwt:
-  secret: "dev-secret-key-for-development"
+  secret: ""
   expire_time: 72  # Development environment has longer token validity

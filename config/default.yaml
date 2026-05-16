@@ -8,9 +8,9 @@ database:
   host: "localhost"
   port: "3306"
   user: "gin_boilerplate"
-  password: "gin_boilerplate"
+  password: ""
   dbname: "gin_boilerplate"
 
 jwt:
-  secret: "your-secret-key-change-this-in-production"
+  secret: ""
   expire_time: 24  # Token expiration time (hours)

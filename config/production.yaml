@@ -6,10 +6,10 @@ server:
 database:
   host: "localhost"
   port: "3306"
-  user: "gin_boilerplate"
-  password: "gin_boilerplate"
+  user: ""
+  password: ""
   dbname: "gin_boilerplate"
 
 jwt:
-  secret: "change-this-to-a-strong-secret-key-in-production"
+  secret: ""
   expire_time: 24
